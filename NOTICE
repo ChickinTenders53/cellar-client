@@ -1,0 +1,51 @@
+Cellar client
+Copyright 2026 the Cellar authors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE),
+except for the third-party files listed below, which keep their own licences.
+
+Trademarks
+----------
+The Apache License does not grant permission to use the names "Cellar" or
+"Pane", or any Cellar logo (Apache-2.0, section 6). You may fork, modify and
+run this code, but a modified build must not be presented as Cellar or as
+coming from us. Internal identifiers such as the "@pane/*" package names are
+code, not a grant of the name.
+
+Third-party files included in this repository
+---------------------------------------------
+
+1. libsodium 1.0.22 (ISC License)
+   Files: apps/libreoffice-ext/vendor/libsodium-win-x64.dll
+          apps/libreoffice-ext/vendor/libsodium-macos-universal.dylib
+          apps/libreoffice-ext/vendor/libsodium-linux-x86_64.so
+   Copyright (c) 2013-2026 Frank Denis
+   Licence text: LICENSES/libsodium-ISC.txt
+   Provenance: apps/libreoffice-ext/vendor/manifest.json records each file's
+   SHA-256 and the SHA-256 of the upstream release it came from. The Windows
+   DLL is upstream's own MSVC build; the macOS and Linux libraries are built
+   from the upstream source tarball after its minisign signature is checked
+   (apps/libreoffice-ext/scripts/vendor_sodium.py).
+
+2. Mozilla CA certificate bundle, as packaged by certifi 2026.7.22
+   (Mozilla Public License 2.0)
+   File:  apps/libreoffice-ext/ca/ca-bundle.crt (copied unmodified; source and
+          hash in apps/libreoffice-ext/ca/SOURCE.txt)
+   Licence text: LICENSES/MPL-2.0.txt
+   This file stays under the MPL-2.0. It is distributed in source form; the
+   Apache License does not apply to it.
+
+3. BIP-39 English wordlist (MIT License)
+   Files: packages/unseal/src/bip39-english.ts (the list as a string)
+          apps/libreoffice-ext/src/pane_ext/bip39.py (the list as a tuple)
+   Source: https://github.com/bitcoin/bips, bip-0039/english.txt, byte for
+   byte (SHA-256 2f5eed53a4727b4bf8880d8f3f199efc90e58503646d9ff8eff3a2ed3b24dbda,
+   pinned in the tests). BIP-39 states that it falls under the MIT License.
+   Licence text and source details: LICENSES/bip-0039-MIT.txt
+
+Dependencies installed from npm (libsodium-wrappers, Next.js, React and the
+others in pnpm-lock.yaml) are not copied into this repository. Each carries
+its own licence in its package.
+
+Microsoft's Office.js is loaded by the Excel task pane from Microsoft's CDN at
+run time. It is not included in or redistributed by this repository.

@@ -1,0 +1,104 @@
+{
+  "description": "Synthetic categorize() vectors. Language-neutral: replay each case by calling categorize(transactions, categories, overrides) and comparing, per transaction id, `category` (a category name or null) and `overridden`. seq values are decimal strings; a lower seq is earlier.",
+  "cases": [
+    {
+      "name": "override wins over a matching rule",
+      "categories": [
+        { "id": "c-food", "seq": "1", "name": "Food", "pattern": "cafe", "caseSensitive": false, "priority": 0 },
+        { "id": "c-gift", "seq": "2", "name": "Gifts", "pattern": "zzz", "caseSensitive": false, "priority": 0 }
+      ],
+      "overrides": [{ "transactionId": "t1", "categoryId": "c-gift" }],
+      "transactions": [{ "id": "t1", "merchant": "Blue Cafe", "description": null }],
+      "expected": [{ "id": "t1", "category": "Gifts", "overridden": true }]
+    },
+    {
+      "name": "override to uncategorized gives null and stops the rules",
+      "categories": [{ "id": "c-food", "seq": "1", "name": "Food", "pattern": "cafe", "caseSensitive": false, "priority": 0 }],
+      "overrides": [{ "transactionId": "t1", "categoryId": null }],
+      "transactions": [{ "id": "t1", "merchant": "Blue Cafe", "description": null }],
+      "expected": [{ "id": "t1", "category": null, "overridden": true }]
+    },
+    {
+      "name": "override pointing at a deleted category is ignored and rules apply",
+      "categories": [{ "id": "c-food", "seq": "1", "name": "Food", "pattern": "cafe", "caseSensitive": false, "priority": 0 }],
+      "overrides": [{ "transactionId": "t1", "categoryId": "c-deleted" }],
+      "transactions": [{ "id": "t1", "merchant": "Blue Cafe", "description": null }],
+      "expected": [{ "id": "t1", "category": "Food", "overridden": false }]
+    },
+    {
+      "name": "highest priority rule wins regardless of order",
+      "categories": [
+        { "id": "c-a", "seq": "1", "name": "Low", "pattern": "shop", "caseSensitive": false, "priority": 10 },
+        { "id": "c-b", "seq": "2", "name": "High", "pattern": "shop", "caseSensitive": false, "priority": 20 }
+      ],
+      "overrides": [],
+      "transactions": [{ "id": "t1", "merchant": "Corner Shop", "description": null }],
+      "expected": [{ "id": "t1", "category": "High", "overridden": false }]
+    },
+    {
+      "name": "priority tie is broken by seq, earlier first (numeric, not lexical)",
+      "categories": [
+        { "id": "c-late", "seq": "10", "name": "Late", "pattern": "shop", "caseSensitive": false, "priority": 5 },
+        { "id": "c-early", "seq": "9", "name": "Early", "pattern": "shop", "caseSensitive": false, "priority": 5 }
+      ],
+      "overrides": [],
+      "transactions": [{ "id": "t1", "merchant": "Corner Shop", "description": null }],
+      "expected": [{ "id": "t1", "category": "Early", "overridden": false }]
+    },
+    {
+      "name": "null priority counts as 0 and ties by seq",
+      "categories": [
+        { "id": "c-b", "seq": "2", "name": "Second", "pattern": "shop", "caseSensitive": false, "priority": null },
+        { "id": "c-a", "seq": "1", "name": "First", "pattern": "shop", "caseSensitive": false, "priority": 0 }
+      ],
+      "overrides": [],
+      "transactions": [{ "id": "t1", "merchant": "Corner Shop", "description": null }],
+      "expected": [{ "id": "t1", "category": "First", "overridden": false }]
+    },
+    {
+      "name": "merchant match",
+      "categories": [{ "id": "c-fuel", "seq": "1", "name": "Fuel", "pattern": "gasco", "caseSensitive": false, "priority": 0 }],
+      "overrides": [],
+      "transactions": [{ "id": "t1", "merchant": "GasCo Station 4", "description": null }],
+      "expected": [{ "id": "t1", "category": "Fuel", "overridden": false }]
+    },
+    {
+      "name": "description match",
+      "categories": [{ "id": "c-rent", "seq": "1", "name": "Rent", "pattern": "monthly rent", "caseSensitive": false, "priority": 0 }],
+      "overrides": [],
+      "transactions": [{ "id": "t1", "merchant": null, "description": "Monthly Rent payment" }],
+      "expected": [{ "id": "t1", "category": "Rent", "overridden": false }]
+    },
+    {
+      "name": "case-sensitive rule does not match a different case",
+      "categories": [{ "id": "c-x", "seq": "1", "name": "Exact", "pattern": "ABC", "caseSensitive": true, "priority": 0 }],
+      "overrides": [],
+      "transactions": [{ "id": "t1", "merchant": "abc store", "description": null }, { "id": "t2", "merchant": "ABC store", "description": null }],
+      "expected": [{ "id": "t1", "category": null, "overridden": false }, { "id": "t2", "category": "Exact", "overridden": false }]
+    },
+    {
+      "name": "no match gives null",
+      "categories": [{ "id": "c-food", "seq": "1", "name": "Food", "pattern": "cafe", "caseSensitive": false, "priority": 0 }],
+      "overrides": [],
+      "transactions": [{ "id": "t1", "merchant": "Hardware Depot", "description": "tools" }],
+      "expected": [{ "id": "t1", "category": null, "overridden": false }]
+    },
+    {
+      "name": "no merchant and no description gives null",
+      "categories": [{ "id": "c-any", "seq": "1", "name": "Any", "pattern": "", "caseSensitive": false, "priority": 0 }],
+      "overrides": [],
+      "transactions": [{ "id": "t1", "merchant": null, "description": null }],
+      "expected": [{ "id": "t1", "category": null, "overridden": false }]
+    },
+    {
+      "name": "a category without a name or pattern is unusable: no rule, and an override to it is ignored",
+      "categories": [
+        { "id": "c-broken", "seq": "1", "name": "Broken", "pattern": null, "caseSensitive": false, "priority": 0 },
+        { "id": "c-food", "seq": "2", "name": "Food", "pattern": "cafe", "caseSensitive": false, "priority": 0 }
+      ],
+      "overrides": [{ "transactionId": "t1", "categoryId": "c-broken" }],
+      "transactions": [{ "id": "t1", "merchant": "Blue Cafe", "description": null }],
+      "expected": [{ "id": "t1", "category": "Food", "overridden": false }]
+    }
+  ]
+}

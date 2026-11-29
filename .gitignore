@@ -1,0 +1,67 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+build/
+.next/
+out/
+.turbo/
+*.tsbuildinfo
+
+# Python (legacy)
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Secrets & Environment
+.env
+.env.live
+.env.cli
+.env.local
+.env.*.local
+*.pem
+# PRI-1772: the enclave's pinned PUBLIC root CAs (no private keys; see the file header). The only .pem exception.
+!apps/enclave/pins/akoya-roots.pem
+*.key
+teller.zip
+
+# Logs & Test Coverage
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+coverage/
+.nyc_output/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Docker
+docker-compose.override.yml
+
+# PRI-36: throwaway build/lint probe files (tests/monorepo-invariants.test.ts),
+# never committed — ignored so a probe that outlives its test (a crash, or a
+# concurrent scan mid-write) can never be picked up as a real source file.
+**/__pri36_*probe*.ts
+
+# PRI-126: rotated Akoya sandbox refresh tokens for the local-only live suite
+.akoya-live-grants.local.json
+
+# Playwright
+playwright-report/
+test-results/
+
+# PRI-740: local output of scripts/mutation and scripts/heavy
+mutation-results/
+heavy-results/

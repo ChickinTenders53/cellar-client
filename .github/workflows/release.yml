@@ -1,0 +1,105 @@
+# PRI-1755 (OSS A4). Ships in the public export; it runs ONLY in the public repository, on GitHub-hosted runners.
+# Provenance built on our own PC would only mean "trust our PC", so there is no self-hosted runner here.
+#
+# On a v* tag: rebuild the macOS libsodium from the signed upstream tarball and compare it with the vendored one,
+# build the .oxt twice and require identical bytes, write release-manifest.json, sign it keyless with Sigstore
+# (the signature and certificate go to the public Rekor log), and attach manifest, bundle and .oxt to the release.
+# VERIFY-OXT.md has the commands an outsider runs. Every action is pinned to a full commit sha.
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Build and write the manifest, but do not sign or publish (no OIDC, no Rekor write)"
+        type: boolean
+        default: true
+      revendor_macos:
+        description: "Rebuild the macOS libsodium on this pinned image and upload it with its recorded toolchain, instead of checking it (PRI-1757). Builds and signs nothing."
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  dylib:
+    name: macOS libsodium matches a rebuild from the signed upstream tarball
+    # The image and the Xcode inside it decide the dylib's bytes (clang, ld, SDK), and vendor/manifest.json records that
+    # toolchain. Pin both here and re-vendor with the revendor_macos dispatch below whenever either changes (PRI-1757).
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Select the pinned Xcode
+        run: sudo xcode-select -s /Applications/Xcode_16.4.app
+      - name: Rebuild and compare
+        if: ${{ !inputs.revendor_macos }}
+        working-directory: apps/libreoffice-ext
+        run: python3 scripts/vendor_sodium.py check-macos
+      - name: Re-vendor (dispatch only)
+        if: ${{ inputs.revendor_macos }}
+        working-directory: apps/libreoffice-ext
+        run: python3 scripts/vendor_sodium.py macos
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ inputs.revendor_macos }}
+        with:
+          name: revendored-macos
+          path: |
+            apps/libreoffice-ext/vendor/libsodium-macos-universal.dylib
+            apps/libreoffice-ext/vendor/manifest.json
+          if-no-files-found: error
+
+  build:
+    name: Build the .oxt twice and write the manifest
+    needs: dylib
+    # A re-vendor run uploads a new dylib for review and stops: nothing is built from bytes that are not committed yet.
+    if: ${{ !inputs.revendor_macos }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Double build and manifest
+        run: apps/libreoffice-ext/scripts/release_build.sh out "${GITHUB_REF_NAME}" "${GITHUB_SHA}"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release
+          path: out/
+          if-no-files-found: error
+
+  publish:
+    name: Sign the manifest (Sigstore, keyless) and publish
+    needs: build
+    # Check the ref before anything is signed: a Rekor entry is permanent, so a branch must never get that far.
+    if: startsWith(github.ref, 'refs/tags/v') && (github.event_name == 'push' || inputs.dry_run == false)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write # the OIDC token Sigstore binds the signing certificate to (this repo + this workflow)
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+          path: out
+      - name: Install cosign (sha256-pinned binary)
+        run: |
+          curl -sSL -o /tmp/cosign https://github.com/sigstore/cosign/releases/download/v3.1.4/cosign-linux-amd64
+          echo "424e2c97d0b45fd7a6b608a87f090f35633f4c23ece5f092d48bba11aaf4bbfa  /tmp/cosign" | sha256sum -c -
+          sudo install -m 0755 /tmp/cosign /usr/local/bin/cosign
+      - name: Sign release-manifest.json
+        if: startsWith(github.ref, 'refs/tags/v')
+        working-directory: out
+        run: cosign sign-blob --yes --bundle release-manifest.sigstore.json release-manifest.json
+      - name: Attach to the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: out
+        run: |
+          gh release create "${GITHUB_REF_NAME}" --repo "${GITHUB_REPOSITORY}" --verify-tag --title "${GITHUB_REF_NAME}" \
+            --notes "Verify with VERIFY-OXT.md." \
+            ./*.oxt release-manifest.json release-manifest.sigstore.json

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Pane Excel add-in, XML manifest (OfficeApp 1.1, pinned; not the unified manifest). -->
+<!-- {{APP_ORIGIN}} is replaced by scripts/build-manifest.mjs with an https origin you control. -->
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+           xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+           xsi:type="TaskPaneApp">
+  <Id>6d1f3c0e-5a54-4c1b-9d0a-3b7a9f0e2c41</Id>
+  <Version>0.2.0.0</Version>
+  <ProviderName>Cellar</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="Cellar"/>
+  <Description DefaultValue="Refresh your Cellar accounts and transactions into this workbook."/>
+  <IconUrl DefaultValue="{{APP_ORIGIN}}/addin/excel/icon-32.png"/>
+  <HighResolutionIconUrl DefaultValue="{{APP_ORIGIN}}/addin/excel/icon-64.png"/>
+  <SupportUrl DefaultValue="{{APP_ORIGIN}}/"/>
+  <Hosts>
+    <Host Name="Workbook"/>
+  </Hosts>
+  <Requirements>
+    <Sets DefaultMinVersion="1.4">
+      <Set Name="ExcelApi" MinVersion="1.4"/>
+      <Set Name="DialogApi" MinVersion="1.1"/>
+      <!-- Shared runtime (PRI-1722): the task pane page also runs hidden while the workbook is open, so it can fill on open.
+           This must sit in the base Requirements: a host without SharedRuntime 1.1 (Excel 2016, 2019, iPad) then cannot
+           install the add-in at all. In VersionOverrides it would only skip that block. -->
+      <Set Name="SharedRuntime" MinVersion="1.1"/>
+    </Sets>
+  </Requirements>
+  <DefaultSettings>
+    <SourceLocation DefaultValue="{{APP_ORIGIN}}/addin/excel/taskpane"/>
+  </DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Workbook">
+        <Runtimes>
+          <Runtime resid="Pane.Taskpane" lifetime="long"/>
+        </Runtimes>
+        <DesktopFormFactor>
+          <GetStarted>
+            <Title resid="Pane.Title"/>
+            <Description resid="Pane.Description"/>
+            <LearnMoreUrl resid="Pane.Url"/>
+          </GetStarted>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="Pane.Group">
+                <Label resid="Pane.Title"/>
+                <Icon>
+                  <bt:Image size="16" resid="Pane.Icon16"/>
+                  <bt:Image size="32" resid="Pane.Icon32"/>
+                  <bt:Image size="80" resid="Pane.Icon80"/>
+                </Icon>
+                <Control xsi:type="Button" id="Pane.Open">
+                  <Label resid="Pane.Title"/>
+                  <Supertip>
+                    <Title resid="Pane.Title"/>
+                    <Description resid="Pane.Description"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Pane.Icon16"/>
+                    <bt:Image size="32" resid="Pane.Icon32"/>
+                    <bt:Image size="80" resid="Pane.Icon80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <!-- No TaskpaneId: with a long-lived Runtime the button must open the shared runtime's pane, not a second one. -->
+                    <SourceLocation resid="Pane.Taskpane"/>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Pane.Icon16" DefaultValue="{{APP_ORIGIN}}/addin/excel/icon-16.png"/>
+        <bt:Image id="Pane.Icon32" DefaultValue="{{APP_ORIGIN}}/addin/excel/icon-32.png"/>
+        <bt:Image id="Pane.Icon80" DefaultValue="{{APP_ORIGIN}}/addin/excel/icon-80.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="Pane.Taskpane" DefaultValue="{{APP_ORIGIN}}/addin/excel/taskpane"/>
+        <bt:Url id="Pane.Url" DefaultValue="{{APP_ORIGIN}}/"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="Pane.Title" DefaultValue="Cellar"/>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="Pane.Description" DefaultValue="Refresh your Cellar accounts and transactions into this workbook."/>
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>

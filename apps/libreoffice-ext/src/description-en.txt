@@ -1,0 +1,1 @@
+Cellar for LibreOffice Calc. Pairs with your Cellar account using a pairing code, then Cellar > Refresh writes your accounts and transactions into the Accounts and Transactions sheets. Sandbox data only in this phase. Updates are manual.

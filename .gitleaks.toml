@@ -1,0 +1,17 @@
+# Pane's gitleaks configuration. Picked up automatically by `gitleaks detect`
+# (.github/workflows/ci.yml) from the repository root; `tests/gitleaks.test.ts`
+# passes it explicitly for its fixtures.
+title = "Pane gitleaks config"
+
+[extend]
+# Keep every upstream rule: this file only ADDS one.
+useDefault = true
+
+# SECURITY.md §20.3 (PRI-186): the spreadsheet token is `pane_sst_` followed by
+# 43 base64url characters (32 random bytes). The fixed prefix is there so a
+# leaked token is recognisable on sight, here and in the log scan.
+[[rules]]
+id = "pane-spreadsheet-token"
+description = "Pane spreadsheet token (read-only export credential, SECURITY.md §20.3)"
+regex = '''pane_sst_[A-Za-z0-9_-]{43}'''
+keywords = ["pane_sst_"]

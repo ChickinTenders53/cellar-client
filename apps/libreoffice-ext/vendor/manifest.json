@@ -1,0 +1,26 @@
+{
+  "files": {
+    "libsodium-linux-x86_64.so": {
+      "builder": "python:3@sha256:16e7e5fc4e79fe153c818ac9b46595c7addddaad744d49595377836e300ad1c6",
+      "from": "libsodium-1.0.22.tar.gz",
+      "from_sha256": "adbdd8f16149e81ac6078a03aca6fc03b592b89ef7b5ed83841c086191be3349",
+      "sha256": "86022566a8c3819b6eea16977642137b4eb98ad4b423153beb070cfc30c0efdf"
+    },
+    "libsodium-macos-universal.dylib": {
+      "from": "libsodium-1.0.22.tar.gz",
+      "from_sha256": "adbdd8f16149e81ac6078a03aca6fc03b592b89ef7b5ed83841c086191be3349",
+      "sha256": "2678b084f116ae78ffd42f6169e736179f1b47df74e7f92dec7f684d83c31832",
+      "toolchain": {
+        "clang": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+        "ld": "@(#)PROGRAM:ld PROJECT:ld-27106.1",
+        "sdk": "27.2"
+      }
+    },
+    "libsodium-win-x64.dll": {
+      "from": "libsodium-1.0.22-stable-msvc.zip",
+      "from_sha256": "e620f312974278f498efbb1456cabf4675a42b0481ab4870cadc0b113f595845",
+      "sha256": "82eb5ea45707bdba8fe9b4acac7d1c671348c4ec7539b43c1934f3dadf5814f4"
+    }
+  },
+  "libsodium": "1.0.22"
+}

@@ -1,0 +1,7 @@
+[
+  {
+    "file": "apps/libreoffice-ext/src/pane_ext/api.py",
+    "text": "X-Pane-Client",
+    "reason": "Same protocol header, sent by the LibreOffice extension. Not user-facing."
+  }
+]

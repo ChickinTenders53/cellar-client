@@ -1,0 +1,10 @@
+{
+  "name": "@pane/libreoffice-ext",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "python3 scripts/build.py",
+    "lint": "python3 scripts/lint.py",
+    "test": "python3 -W ignore::ResourceWarning -m unittest discover -s tests -p 'test_*.py'"
+  }
+}

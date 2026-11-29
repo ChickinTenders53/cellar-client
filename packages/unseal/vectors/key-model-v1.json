@@ -1,0 +1,214 @@
+{
+  "//": "Fixed vectors for key-model §3 (PRI-669), shared by the TypeScript and Python ports. Synthetic only: every scalar below is a byte counter, never a real key. challenge, safetyCode and recoveryCode were computed independently in Python (hashlib); grant and recoveryBlob follow the §3.2 formula with fixed salt and nonce.",
+  "challenge": {
+    "tenant": "00000000-0000-4000-8000-000000000001",
+    "purpose": "rotate",
+    "version": 258,
+    "nonceHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+    "plaintextHex": "50414e452d504f502d76310000000000000040008000000000000001020102a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf"
+  },
+  "safetyCode": [
+    {
+      "tenant": "00000000-0000-4000-8000-000000000001",
+      "devicePubHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+      "words": [
+        "soon",
+        "garden",
+        "glory",
+        "give",
+        "enroll",
+        "suspect",
+        "morning",
+        "pluck"
+      ]
+    },
+    {
+      "tenant": "00000000-0000-4000-8000-000000000001",
+      "devicePubHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f21",
+      "words": [
+        "execute",
+        "chimney",
+        "secret",
+        "educate",
+        "enforce",
+        "real",
+        "swim",
+        "trumpet"
+      ]
+    },
+    {
+      "tenant": "00000000-0000-4000-8000-000000000002",
+      "devicePubHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+      "words": [
+        "lab",
+        "execute",
+        "science",
+        "control",
+        "fashion",
+        "gorilla",
+        "usage",
+        "rubber"
+      ]
+    },
+    {
+      "tenant": "7f3a9c10-5b2e-4d61-9a8f-0c1d2e3f4a5b",
+      "devicePubHex": "5555555555555555555555555555555555555555555555555555555555555555",
+      "words": [
+        "cactus",
+        "return",
+        "junk",
+        "easy",
+        "blood",
+        "mobile",
+        "mushroom",
+        "replace"
+      ]
+    }
+  ],
+  "recoveryCode": [
+    {
+      "entropyHex": "00000000000000000000000000000000",
+      "words": [
+        "abandon",
+        "abandon",
+        "abandon",
+        "abandon",
+        "abandon",
+        "abandon",
+        "abandon",
+        "abandon",
+        "abandon",
+        "abandon",
+        "abandon",
+        "about"
+      ]
+    },
+    {
+      "entropyHex": "7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f",
+      "words": [
+        "legal",
+        "winner",
+        "thank",
+        "year",
+        "wave",
+        "sausage",
+        "worth",
+        "useful",
+        "legal",
+        "winner",
+        "thank",
+        "yellow"
+      ]
+    },
+    {
+      "entropyHex": "80808080808080808080808080808080",
+      "words": [
+        "letter",
+        "advice",
+        "cage",
+        "absurd",
+        "amount",
+        "doctor",
+        "acoustic",
+        "avoid",
+        "letter",
+        "advice",
+        "cage",
+        "above"
+      ]
+    },
+    {
+      "entropyHex": "ffffffffffffffffffffffffffffffff",
+      "words": [
+        "zoo",
+        "zoo",
+        "zoo",
+        "zoo",
+        "zoo",
+        "zoo",
+        "zoo",
+        "zoo",
+        "zoo",
+        "zoo",
+        "zoo",
+        "wrong"
+      ]
+    },
+    {
+      "entropyHex": "9e885d952ad362caeb4efe34a8e91bd2",
+      "words": [
+        "ozone",
+        "drill",
+        "grab",
+        "fiber",
+        "curtain",
+        "grace",
+        "pudding",
+        "thank",
+        "cruise",
+        "elder",
+        "eight",
+        "picnic"
+      ]
+    },
+    {
+      "entropyHex": "c0ba5a8e914111210f2bd131f3d5e08d",
+      "words": [
+        "scheme",
+        "spot",
+        "photo",
+        "card",
+        "baby",
+        "mountain",
+        "device",
+        "kick",
+        "cradle",
+        "pact",
+        "join",
+        "borrow"
+      ]
+    }
+  ],
+  "grant": {
+    "//": "crypto_box_seal of the grant body to the device; sealing is randomised, so only opening is fixed",
+    "tenant": "00000000-0000-4000-8000-000000000001",
+    "deviceScalarHex": "2122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f40",
+    "tsk": [
+      {
+        "version": 2,
+        "scalarHex": "4142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f60",
+        "pubHex": "64b101b1d0be5a8704bd078f9895001fc03e8e9f9522f188dd128d9846d48466"
+      },
+      {
+        "version": 1,
+        "scalarHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+        "pubHex": "07a37cbc142093c8b755dc1b10e86cb426374ad16aa853ed0bdfc0b2b86d1c7c"
+      }
+    ],
+    "boxHex": "a4d47a3d7159ee4726e8d20c22f959e30263f80444060fec556e63270b666a48bddcd7794bb70744bdf69fb10eec7f3975ea986aa9de1cc16c12a661fe2cb65b494e5b6ff512c6caeb1b1617fb8aca886e67de9e421253da0e5e9d7020ab593af4ea4412644a862b9a1c740685e9f0d3fdcf262c5bdd9246da7a589db872b35c688331dcdbcbcd7a56feef318d5a0a496bc7630363da5e4bbe0a61602486a18f97f9a1c605e4a5467c4dc7843876b64c52f17d74676fcc0ebdc6e205e12d85448f298ce21400003918cc46848686922abd8a5a4f36de619999beb01a008e9defad2475d9fd95f9f8f5b3baa7b0bab8efe6e111da2900325278511b785cc6df959260fc481a130593cbd95e04e571563aadd6b96931d62815656d5bd35002a7c34529a26e24f6f47948fbdf3ad19c6597efa12399bbed2a9bf9d04e34b1fa5badf0fc2180fc0b997a27ba416d39a3471af815cfba952a18a557d760c0900276a49c4e"
+  },
+  "recoveryBlob": {
+    "tenant": "00000000-0000-4000-8000-000000000001",
+    "entropyHex": "7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f",
+    "words": [
+      "legal",
+      "winner",
+      "thank",
+      "year",
+      "wave",
+      "sausage",
+      "worth",
+      "useful",
+      "legal",
+      "winner",
+      "thank",
+      "yellow"
+    ],
+    "saltHex": "101112131415161718191a1b1c1d1e1f",
+    "opslimit": 2,
+    "memlimit": 67108864,
+    "nonceHex": "303132333435363738393a3b3c3d3e3f4041424344454647",
+    "blobHex": "01303132333435363738393a3b3c3d3e3f4041424344454647a973b60e7e7997ce7265b71a112a4f48a78b817624ad4bf43e75fba127eb96743e5e50684c756188b53ddf3d86f2f76408d62eeef702e4b6648f66c470000dd98333e29aff9f9c53004c1402ba212d975775151f0435e486f1e6ae55434dd1ad1b36b4ff92fd53b2ff1f027545031610da6f565531ab2a41a89daad12d64deab3fcc65ea752acd606cc67b18fbcbe360ab92fa230ab68af2e208ddae8103aec43c0b9c52ab95a369ba9a9089b457020f7188168cf79c945830a6a94bb8689855d09769a731a3721ed6e85bde5842edcd8c7cb83746debba572dcccafb6d615023abc0a15c56bc840b3b146a09db8540647084a3488e1647557a8d453f3b6c2e6036a9555334e34acf8254354e988738e9d5c9fda52798a367504289b49493c3becbd5a71c469767c79c22357c29a24711823d25ea6f77bcd9b357f72f4b2401b2138",
+    "tsk": "same as grant.tsk"
+  }
+}

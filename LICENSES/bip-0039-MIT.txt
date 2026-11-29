@@ -1,0 +1,31 @@
+MIT License
+
+Applies to the BIP-39 English wordlist, as copied into
+packages/unseal/src/bip39-english.ts and apps/libreoffice-ext/src/pane_ext/bip39.py.
+
+Source: https://github.com/bitcoin/bips, file bip-0039/english.txt
+  (last changed upstream in commit ce1862ac6bcffa1dd20aad858380e51e66e949ea).
+Licence: BIP-39 (bip-0039.mediawiki) states "License: MIT" and "This BIP falls under the
+  MIT License." The licence section was added upstream in bitcoin/bips pull request #1680
+  (merged 2025-02-04).
+Authors named by BIP-39: Marek Palatinus, Pavol Rusnak, Aaron Voisine, Sean Bowe.
+
+Copyright (c) the authors of BIP-39
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
