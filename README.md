@@ -63,7 +63,7 @@ don't claim.
 
 ## Build and test
 
-You need Node 24.7 or later, pnpm 12.6 (`corepack enable`), and for the
+You need Node 24.7 or later, pnpm 12.10 (`corepack enable`), and for the
 LibreOffice extension, Python 3 and `openssl`.
 
 ```sh

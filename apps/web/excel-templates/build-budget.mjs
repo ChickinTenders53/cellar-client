@@ -6,13 +6,13 @@ import { writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { zip } from "../power-query/build-template.mjs";
 
-const NS = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
-const RNS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
-const REL = RNS;
-const PKG_REL = "http://schemas.openxmlformats.org/package/2006/relationships";
-const XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
-const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const utf8 = (s) => Buffer.from(s, "utf8");
+export const NS = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
+export const RNS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+export const REL = RNS;
+export const PKG_REL = "http://schemas.openxmlformats.org/package/2006/relationships";
+export const XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+export const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+export const utf8 = (s) => Buffer.from(s, "utf8");
 
 export const YEAR = 2026;
 export const INCOME_SLOTS = 8;
@@ -22,19 +22,19 @@ const INCOME_DEFAULT = ["Paycheck", "Interest", "Other income"];
 const SPEND_DEFAULT = ["Rent", "Utilities", "Groceries", "Restaurants", "Transport", "Health", "Subscriptions", "Shopping", "Travel", "Entertainment"];
 
 // Style ids (cellXfs order in styles.xml).
-const S = { plain: 0, bold: 1, money: 2, inputMoney: 3, date: 4, month: 5, boldMoney: 6, wrap: 7, title: 8, inputText: 9, note: 10, diff: 11, boldDiff: 12, year: 13 };
+export const S = { plain: 0, bold: 1, money: 2, inputMoney: 3, date: 4, month: 5, boldMoney: 6, wrap: 7, title: 8, inputText: 9, note: 10, diff: 11, boldDiff: 12, year: 13 };
 
-const colLetter = (i) => {
+export const colLetter = (i) => {
   let s = "";
   for (let n = i + 1; n > 0; n = Math.floor((n - 1) / 26)) s = String.fromCharCode(65 + ((n - 1) % 26)) + s;
   return s;
 };
-const str = (v, s = S.plain) => ({ t: "s", v, s });
-const num = (v, s = S.plain) => ({ t: "n", v, s });
-const fx = (f, s = S.plain) => ({ t: "f", f, s });
+export const str = (v, s = S.plain) => ({ t: "s", v, s });
+export const num = (v, s = S.plain) => ({ t: "n", v, s });
+export const fx = (f, s = S.plain) => ({ t: "f", f, s });
 
 /** rows: Map<rowNumber, Map<colIndex, cell>> */
-class Sheet {
+export class Sheet {
   rows = new Map();
   set(r, c, cell) {
     if (!this.rows.has(r)) this.rows.set(r, new Map());
@@ -189,7 +189,7 @@ function startSheet(fixture) {
 }
 
 // ---- synthetic fixture rows: [date, description, amount, category, account] ----
-const serial = (y, m, d) => Math.round(Date.UTC(y, m - 1, d) / 86400000) + 25569;
+export const serial = (y, m, d) => Math.round(Date.UTC(y, m - 1, d) / 86400000) + 25569;
 export const FIXTURE_ROWS = [
   [[1, 2], "SANDBOX PAYROLL", 3200, "Paycheck", "Sandbox Checking"],
   [[1, 15], "SANDBOX PAYROLL", 3200, "Paycheck", "Sandbox Checking"],
@@ -238,7 +238,7 @@ function transactionsSheet(rows) {
   return sh;
 }
 
-const STYLES = `<styleSheet xmlns="${NS}"><numFmts count="4"><numFmt numFmtId="164" formatCode="$#,##0.00;-$#,##0.00" /><numFmt numFmtId="165" formatCode="yyyy-mm-dd" /><numFmt numFmtId="166" formatCode="mmm" /><numFmt numFmtId="167" formatCode="$#,##0.00;[Red]-$#,##0.00" /></numFmts>` +
+export const STYLES = `<styleSheet xmlns="${NS}"><numFmts count="4"><numFmt numFmtId="164" formatCode="$#,##0.00;-$#,##0.00" /><numFmt numFmtId="165" formatCode="yyyy-mm-dd" /><numFmt numFmtId="166" formatCode="mmm" /><numFmt numFmtId="167" formatCode="$#,##0.00;[Red]-$#,##0.00" /></numFmts>` +
   `<fonts count="5"><font><sz val="11" /><name val="Calibri" /></font><font><b /><sz val="11" /><name val="Calibri" /></font><font><sz val="11" /><color rgb="FF1F4E9E" /><name val="Calibri" /></font><font><b /><sz val="16" /><name val="Calibri" /></font><font><i /><sz val="10" /><color rgb="FF595959" /><name val="Calibri" /></font></fonts>` +
   `<fills count="3"><fill><patternFill patternType="none" /></fill><fill><patternFill patternType="gray125" /></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFFF8D6" /><bgColor indexed="64" /></patternFill></fill></fills>` +
   `<borders count="1"><border><left /><right /><top /><bottom /><diagonal /></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" /></cellStyleXfs>` +
