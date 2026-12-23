@@ -9,11 +9,11 @@
     "libsodium-macos-universal.dylib": {
       "from": "libsodium-1.0.22.tar.gz",
       "from_sha256": "adbdd8f16149e81ac6078a03aca6fc03b592b89ef7b5ed83841c086191be3349",
-      "sha256": "2678b084f116ae78ffd42f6169e736179f1b47df74e7f92dec7f684d83c31832",
+      "sha256": "f875e51dc284cdfd8aa7d61b3bd42ecef7abdf2e7c6f406bf19f35698bc2c8b2",
       "toolchain": {
-        "clang": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
-        "ld": "@(#)PROGRAM:ld PROJECT:ld-27106.1",
-        "sdk": "27.2"
+        "clang": "Apple clang version 17.0.0 (clang-1700.0.13.5)",
+        "ld": "@(#)PROGRAM:ld PROJECT:ld-1167.5",
+        "sdk": "15.5"
       }
     },
     "libsodium-win-x64.dll": {
